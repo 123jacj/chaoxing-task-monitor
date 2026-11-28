@@ -37,7 +37,7 @@ output/
 __pycache__/
 """
 
-EMAIL_TEMPLATE = "# 在下一行填入接收提醒的邮箱（例如 1234567890@qq.com），然后删除本行注释\n"
+EMAIL_TEMPLATE = "# 在下一行填入接收提醒的邮箱（例如 you@example.com），然后删除本行注释\n"
 
 
 def main() -> int:

@@ -23,7 +23,7 @@ CFG_FILE = ROOT / "config.user.json"
 QUESTIONS = [
     ("notify_email", "① 提醒邮箱",
      "有新作业 / 临期 / 逾期时发到这里（QQ 邮箱即可）",
-     "you@qq.com", "",
+     "you@example.com", "",
      "不发邮件，只在终端打印报告"),
     ("ai_base", "② AI 接口地址",
      "OpenAI 兼容接口；用 DeepSeek 就保持默认",
