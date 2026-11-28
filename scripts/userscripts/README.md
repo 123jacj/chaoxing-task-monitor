@@ -1,10 +1,38 @@
 # 用户脚本（Tampermonkey / Violentmonkey）
 
-## 文件
+## 本目录文件
 
-| 文件 | 作用 |
-|------|------|
-| `chaoxing-autoplay.user.js` | 学习通自动刷课：驱动真实播放器（自动播放/倍速/续播）、弹题自动作答、文档自动滚动 |
+| 文件 | 作用 | 是否随仓库提供 |
+|------|------|----------------|
+| `chaoxing-all-in-one.user.js` | **单文件全包**：刷课 + 弹题 + 测验/作业 AI 答题 + 达标自动提交 + 自动切章 + 面板设置 | ✅ 有（22 KB，可直接粘进篡改猴） |
+| `chaoxing-autoplay.user.js` | 只驱动播放器/文档（给 `attach.py` 注入用） | ✅ 有 |
+| `gm_shim.js` | 无篡改猴环境下的 GM_* 接口兼容层（给 `attach.py` 用） | ✅ 有 |
+| `chaoxing-ai-assistant.user.js` | 第三方脚本（AI 答题 + 字体解密 + 自动提交），`attach.py --no-inject` 配合用 | ❌ 需自行下载 |
+| `xuexitong-autostudy.user.js` | 第三方脚本（刷课 + 字体解密 + AI 答题） | ❌ 需自行下载 |
+
+第三方脚本体积大（84 KB ~ 1.7 MB）、随上游更新，**不随本仓库分发**。需要时自行下载：
+
+```powershell
+# 学习通 AI 助手（MIT，作者 zhu-hailin）
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/zhu-hailin/chaoxing-ai-assistant/main/%E5%AD%A6%E4%B9%A0%E9%80%9AAI%E5%8A%A9%E6%89%8B.user.js" -OutFile userscripts/chaoxing-ai-assistant.user.js
+
+# 学习通刷课助手（MIT，作者 DaRin1403）
+Invoke-WebRequest -Uri "https://cdn.jsdelivr.net/gh/DaRin1403/xuexitong-autostudy@main/%E5%AD%A6%E4%B9%A0%E9%80%9A%E5%88%B7%E8%AF%BE%E5%8A%A9%E6%89%8B.user.js" -OutFile userscripts/xuexitong-autostudy.user.js
+```
+
+---
+
+## 单文件全包脚本怎么用
+
+把 `chaoxing-all-in-one.user.js` 装进篡改猴即可，页面右下角出现「📚 学习通助手」面板：
+
+1. 篡改猴管理面板 → 左上角「+」新建脚本
+2. 清空默认内容 → 粘贴整个文件 → `Ctrl+S`
+3. 打开学习通课程页，面板出现即生效
+
+面板 ⚙ 里可设：倍速、提交阈值、自动提交开关、自动切章、AI Key / 接口 / 模型。
+不填 Key 时：刷课照常，测验/作业只提交页面上已有的答案（不瞎填）。
+
 
 **只有驱动，没有伪造**：不构造多媒体心跳请求（`multimedia/log` 的 `enc` 签名随版本变，重放还容易被判异常）。
 进度由页面自己上报，脚本只做"人在电脑前会做的动作"。

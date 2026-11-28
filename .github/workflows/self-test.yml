@@ -1,0 +1,58 @@
+name: self-test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: 语法检查
+        run: |
+          cd scripts
+          python -m py_compile *.py
+
+      - name: 自测 · 题库引擎
+        run: |
+          cd scripts
+          python qbank.py --self-test
+
+      - name: 自测 · 作答全链路（离线夹具）
+        run: |
+          cd scripts
+          python answer.py --self-test
+
+      - name: 自测 · 已批阅页答案抽取
+        run: |
+          cd scripts
+          python bank_build.py --self-test
+
+      - name: 自测 · 截止时间解析
+        run: |
+          cd scripts
+          python tests/test_deadline.py
+
+      - name: 自测 · 部署到空目录
+        run: |
+          python scripts/init_project.py /tmp/deployed
+          cd /tmp/deployed
+          python qbank.py --self-test
+          python setup.py --guide | head -20
+          python planner.py
