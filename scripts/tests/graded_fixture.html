@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>已批阅作业查看页（离线结构夹具）</title>
+<style>
+  body { font-family: "Microsoft YaHei", sans-serif; margin: 24px; }
+  .questionLi { border-bottom: 1px dashed #ccc; padding: 12px 0; }
+  .Zy_ulTop li { list-style: none; margin: 6px 0; }
+  .mark_answer { color: #666; }
+  .colorGreen { color: #2a2; font-weight: bold; }
+</style>
+</head>
+<body>
+<!--
+  已批阅作业查看页夹具：bank_build.py --self-test 用。
+  模拟超星"已完成/已批阅"作业页：每题含「我的答案」与「正确答案」两个区块。
+  验证目标：只认正确答案，不被"我的答案"带偏。
+-->
+
+<div class="questionLi">
+  <h3 class="mark_name colorDeep">1.<span class="colorShallow">(单选题)</span> TCP 三次握手中，服务器回应的第二个报文是？</h3>
+  <ul class="Zy_ulTop">
+    <li><a><input type="radio" name="ans1" value="A" disabled><span>A、SYN</span></a></li>
+    <li><a><input type="radio" name="ans1" value="B" disabled><span>B、SYN+ACK</span></a></li>
+    <li><a><input type="radio" name="ans1" value="C" disabled><span>C、ACK</span></a></li>
+  </ul>
+  <div class="mark_answer">我的答案：A</div>
+  <div class="colorGreen">正确答案：B</div>
+  <div class="analysis">答案解析：第二次握手由服务器回复 SYN+ACK。</div>
+</div>
+
+<div class="questionLi">
+  <h3 class="mark_name colorDeep">2.<span class="colorShallow">(多选题)</span> 下列属于传输层协议的有？</h3>
+  <ul class="Zy_ulTop">
+    <li><a><input type="checkbox" name="ans2" value="A" disabled><span>A、TCP</span></a></li>
+    <li><a><input type="checkbox" name="ans2" value="B" disabled><span>B、IP</span></a></li>
+    <li><a><input type="checkbox" name="ans2" value="C" disabled><span>C、UDP</span></a></li>
+  </ul>
+  <div class="mark_answer">我的答案：A</div>
+  <div class="colorGreen">正确答案：AC</div>
+</div>
+
+<div class="questionLi">
+  <h3 class="mark_name colorDeep">3.<span class="colorShallow">(判断题)</span> UDP 是面向连接的可靠传输协议。</h3>
+  <ul class="Zy_ulTop">
+    <li><a><input type="radio" name="ans3" value="A" disabled><span>A、正确</span></a></li>
+    <li><a><input type="radio" name="ans3" value="B" disabled><span>B、错误</span></a></li>
+  </ul>
+  <div class="mark_answer">我的答案：正确</div>
+  <div class="colorGreen">正确答案：错误</div>
+</div>
+
+<div class="questionLi">
+  <h3 class="mark_name colorDeep">4.<span class="colorShallow">(填空题)</span> OSI 参考模型共分为 ___ 层，TCP/IP 模型分为 ___ 层。</h3>
+  <div class="mark_answer">我的答案：6；3</div>
+  <div class="colorGreen">正确答案：7；4</div>
+</div>
+
+<div class="questionLi">
+  <h3 class="mark_name colorDeep">5.<span class="colorShallow">(简答题)</span> 简述 TCP 与 UDP 的主要区别。</h3>
+  <div class="mark_answer">我的答案：不太清楚</div>
+  <div class="colorGreen">参考答案：TCP 面向连接、可靠、有序，开销大；UDP 无连接、不可靠、开销小，适合实时业务。</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>作业作答页（离线结构夹具）</title>
+<style>
+  body { font-family: "Microsoft YaHei", sans-serif; margin: 24px; }
+  .questionLi { border-bottom: 1px dashed #ccc; padding: 12px 0; }
+  .Zy_ulTop li { list-style: none; margin: 6px 0; }
+  .mark_name { font-size: 16px; }
+  #tip { color: #c00; font-weight: bold; }
+</style>
+</head>
+<body>
+<!--
+  学习通 dowork 作答页的离线结构夹具：用于 answer.py --self-test 验证
+  题目提取 / 题型判定 / 自动填答 / 提交点击 全链路，不需要登录态、不联网。
+  真实页面结构见 references/answer-playbook.md；改版时先跑 probes/explore_dowork.py 对照本文件。
+-->
+
+<div id="tip"></div>
+
+<div class="questionLi">
+  <h3 class="mark_name colorDeep">1.<span class="colorShallow">(单选题)</span> TCP 三次握手中，服务器回应的第二个报文是？</h3>
+  <ul class="Zy_ulTop">
+    <li><a><input type="radio" name="ans1" value="A"><span>A、SYN</span></a></li>
+    <li><a><input type="radio" name="ans1" value="B"><span>B、SYN+ACK</span></a></li>
+    <li><a><input type="radio" name="ans1" value="C"><span>C、ACK</span></a></li>
+    <li><a><input type="radio" name="ans1" value="D"><span>D、FIN</span></a></li>
+  </ul>
+</div>
+
+<div class="questionLi">
+  <h3 class="mark_name colorDeep">2.<span class="colorShallow">(多选题)</span> 下列属于传输层协议的有？</h3>
+  <ul class="Zy_ulTop">
+    <li><a><input type="checkbox" name="ans2" value="A"><span>A、TCP</span></a></li>
+    <li><a><input type="checkbox" name="ans2" value="B" checked><span>B、IP</span></a></li>
+    <li><a><input type="checkbox" name="ans2" value="C"><span>C、UDP</span></a></li>
+    <li><a><input type="checkbox" name="ans2" value="D"><span>D、ARP</span></a></li>
+  </ul>
+  <!-- B 预选：模拟"上次草稿"，填答必须先清空再选，否则 toggle 会污染答案（实测踩过） -->
+</div>
+
+<div class="questionLi">
+  <h3 class="mark_name colorDeep">3.<span class="colorShallow">(判断题)</span> UDP 是面向连接的可靠传输协议。</h3>
+  <ul class="Zy_ulTop">
+    <li><a><input type="radio" name="ans3" value="A"><span>A、正确</span></a></li>
+    <li><a><input type="radio" name="ans3" value="B"><span>B、错误</span></a></li>
+  </ul>
+</div>
+
+<div class="questionLi">
+  <h3 class="mark_name colorDeep">4.<span class="colorShallow">(填空题)</span> OSI 参考模型共分为 <input type="text" class="tk" name="ans4_1"> 层，TCP/IP 模型分为 <input type="text" class="tk" name="ans4_2"> 层。</h3>
+</div>
+
+<div class="questionLi">
+  <h3 class="mark_name colorDeep">5.<span class="colorShallow">(简答题)</span> 简述 TCP 与 UDP 的主要区别。</h3>
+  <textarea class="ans-ipt" name="ans5" rows="4" cols="60"></textarea>
+</div>
+
+<div style="margin-top:18px;">
+  <a class="btnSubmit" onclick="document.getElementById('tip').innerText='提交成功'">提交</a>
+  <a class="btnSave" onclick="document.getElementById('tip').innerText='保存成功'">暂时保存</a>
+</div>
+
+</body>
+</html>

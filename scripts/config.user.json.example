@@ -1,0 +1,17 @@
+﻿{
+  "_说明": "复制为 scripts/config.user.json 后改成你自己的；跑 python setup.py 可自动生成",
+  "notify_email": "you@example.com",
+  "ai_base": "https://api.deepseek.com/v1",
+  "ai_key": "",
+  "ai_model": "deepseek-chat",
+  "focus_from": "2026-11-28",
+  "schedule_windows": [{"start": "22:30", "end": "01:00"}],
+  "daily_cap_minutes": 240,
+  "max_items_per_run": 30,
+  "speed_limit": 1,
+  "courses": [],
+  "submit_min_fill": 0.8,
+  "answer_submit": false,
+  "humanize_delay": [0, 0],
+  "deliberate_error_rate": 0
+}

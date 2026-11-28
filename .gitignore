@@ -1,0 +1,21 @@
+# 个人配置与运行态，绝不提交
+config.user.json
+state/
+output/
+auth_code.txt
+notify_email.txt
+
+# 第三方脚本（体积大、随上游更新，按需自行下载）
+userscripts/chaoxing-ai-assistant.user.js
+userscripts/xuexitong-autostudy.user.js
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
