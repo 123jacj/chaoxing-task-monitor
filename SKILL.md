@@ -17,15 +17,29 @@ agent_created: true
 
 ## 装到别的 agent / 别的机器
 
-**本目录是"技能源码"，不要在这里跑运行期命令**（`login_once.py`/`scan.py` 会生成 `state/`、`output/`）。
+**一行安装（推荐，交给用户执行）**
+
+```powershell
+# Windows
+irm https://raw.githubusercontent.com/123jacj/chaoxing-task-monitor/main/install.ps1 | iex
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/123jacj/chaoxing-task-monitor/main/install.sh | bash
+```
+
+脚本会：克隆到 skills 目录（自动探测 `~/.workbuddy/skills`、`~/.dsh/skills`、`~/.claude/skills`）
+→ 装 playwright 依赖 → 建运行实例 `~/chaoxing-auto` → 打印下一步。
+可用 `CX_SKILLS_DIR` / `CX_PROJECT` / `CX_PYTHON` / `CX_NO_DEPS=1` 覆盖。
+
+**手动方式**
 
 | 方式 | 做法 |
 |------|------|
 | 复制目录 | 把整个目录放进目标 agent 的 skills 目录（`SKILL.md` 的 frontmatter 已就绪，agent 会自动识别） |
-| 从 GitHub 克隆 | `git clone https://github.com/123jacj/chaoxing-task-monitor`，再把目录放进 skills |
 | 建立运行实例 | `python <技能目录>/scripts/init_project.py <项目目录>`，之后所有命令都在**项目目录**里执行 |
 
-运行实例首次使用仍然是三道引导：`setup.py --guide` → `setup.py` → `login_once.py` → `scan.py`。
+**注意**：本目录是"技能源码"，不要在这里跑运行期命令（`login_once.py`/`scan.py` 会生成 `state/`、`output/`）。
+
+运行实例首次使用仍然是：`setup.py --guide` → `setup.py` → `login_once.py` → `scan.py` → `daily.py --dry-run`。
 
 ## 首次装载：三道引导（必须按序）
 

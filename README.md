@@ -25,6 +25,45 @@
 
 ---
 
+## 一行安装
+
+```powershell
+# Windows（PowerShell）
+irm https://raw.githubusercontent.com/123jacj/chaoxing-task-monitor/main/install.ps1 | iex
+# 国内可用 jsDelivr：
+irm https://cdn.jsdelivr.net/gh/123jacj/chaoxing-task-monitor@main/install.ps1 | iex
+```
+
+```bash
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/123jacj/chaoxing-task-monitor/main/install.sh | bash
+```
+
+它会做四件事：**克隆 skill 到 skills 目录 → 装 Python 依赖 → 建运行实例 `~/chaoxing-auto` → 打印下一步**。
+装完 skill 就被目标 agent 识别（读 `SKILL.md`），运行实例里直接配置即可。
+
+可选环境变量（按需覆盖）：
+
+| 变量 | 作用 | 默认 |
+|------|------|------|
+| `CX_SKILLS_DIR` | skills 目录 | 自动探测 `~/.workbuddy/skills`、`~/.dsh/skills`、`~/.claude/skills` |
+| `CX_PROJECT` | 运行实例目录 | `~/chaoxing-auto` |
+| `CX_PYTHON` | 指定 Python 解释器 | `python` / `python3` |
+| `CX_NO_DEPS=1` | 跳过依赖安装 | 不跳过 |
+
+装完后在实例目录里跑：
+
+```powershell
+cd ~/chaoxing-auto
+python setup.py --guide      # 先看要准备什么
+python setup.py              # 14 项配置
+python login_once.py         # 登录一次
+python scan.py               # 建基线
+python daily.py --auto-plan --dry-run
+```
+
+> 不用一行安装也行：`git clone` 到 skills 目录后手动 `python scripts/init_project.py <目录>`，效果相同。
+
 ## 首次安装：你需要准备什么
 
 | 需要 | 必须吗 | 说明 |
