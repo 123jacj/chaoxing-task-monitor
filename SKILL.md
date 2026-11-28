@@ -15,6 +15,18 @@ agent_created: true
 2. **作业**：题库命中直接填（0 成本）→ 未命中走 AI（可选）→ 填充率 ≥ `submit_min_fill` 才提交
 3. **刷课**：视频/音频/文档自动完成，断点续跑，自动切章；章节测验需插件，未装则跳过不乱交
 
+## 装到别的 agent / 别的机器
+
+**本目录是"技能源码"，不要在这里跑运行期命令**（`login_once.py`/`scan.py` 会生成 `state/`、`output/`）。
+
+| 方式 | 做法 |
+|------|------|
+| 复制目录 | 把整个目录放进目标 agent 的 skills 目录（`SKILL.md` 的 frontmatter 已就绪，agent 会自动识别） |
+| 从 GitHub 克隆 | `git clone https://github.com/123jacj/chaoxing-task-monitor`，再把目录放进 skills |
+| 建立运行实例 | `python <技能目录>/scripts/init_project.py <项目目录>`，之后所有命令都在**项目目录**里执行 |
+
+运行实例首次使用仍然是三道引导：`setup.py --guide` → `setup.py` → `login_once.py` → `scan.py`。
+
 ## 首次装载：三道引导（必须按序）
 
 **第一步先给用户看清单**（不要直接抛问题）：
