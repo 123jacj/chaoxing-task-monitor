@@ -108,8 +108,8 @@ def main() -> int:
     started = datetime.now()
     report = {"started_at": started.strftime("%Y-%m-%d %H:%M:%S"), "steps": []}
 
-    # ---- 0) 自动调优：由 planner 决定本轮策略 ----
-    if args.auto_plan and not args.dry_run:
+    # ---- 0) 自动调优：由 planner 决定本轮策略（dry-run 也要看真实计划）----
+    if args.auto_plan:
         try:
             import planner
             plan = planner.build_plan(started)
@@ -136,6 +136,8 @@ def main() -> int:
                         args.submit = True
                 args.course_minutes = plan["course"]["minutes"]
                 args.driver = plan["course"]["driver"]
+                if plan["course"].get("max_items"):
+                    args.max_items = plan["course"]["max_items"]
         except Exception as exc:  # noqa: BLE001
             print(f"[规划] 失败，用默认参数：{str(exc)[:80]}", flush=True)
 

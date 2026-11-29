@@ -19,7 +19,7 @@
 | 视频/音频刷课 | 自动播放、按上限倍速、静音、被暂停续播、自动切章、断点续跑 | 否 |
 | 文档任务 | 自动滚动到底 | 否 |
 | 作业作答 | 题库命中直接填（0 成本）→ 未命中走 AI（可关）→ 填充率达标才提交 | 否（AI 需 Key） |
-| 章节测验 | 题面是自定义字体混淆，需插件解密；未装插件时自动跳过、不乱交 | 是 |
+| 章节测验 | 题面被自定义字体混淆；用 `font_decode.py` 做**字体轮廓级反查**还原后自动作答（实测还原率 ~95%） | 否（需 `fonttools pillow numpy`） |
 | 每日调度 | 到点自动跑；时间窗、每日时长上限、失败退避、提交阈值自适应 | 否 |
 | 提醒 | 有新作业 / 临期 / 逾期时发邮件 | 否 |
 
@@ -82,6 +82,8 @@ python daily.py --auto-plan --dry-run
 ```powershell
 # 第 0 步：依赖
 pip install playwright && playwright install msedge
+# 章节测验题面解密（要做测验才需要）
+pip install fonttools pillow numpy
 
 # 第 1 步：配置（回答 14 个问题，每项都会说明作用；回车用默认值）
 python setup.py            # 只看指引不看问题：python setup.py --guide

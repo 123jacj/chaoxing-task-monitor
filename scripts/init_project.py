@@ -21,7 +21,7 @@ from pathlib import Path
 
 SKILL_SCRIPTS = Path(__file__).resolve().parent
 COPY_FILES = ["config.py", "focus.py", "login_once.py", "scan.py", "notify.py",
-              "qbank.py", "answer.py", "bank_build.py", "progress.py", "attach.py", "homework.py", "daily.py", "planner.py", "setup.py"]
+              "qbank.py", "answer.py", "bank_build.py", "progress.py", "attach.py", "homework.py", "daily.py", "planner.py", "setup.py", "font_decode.py"]
 COPY_FIXTURES = ["tests/dowork_fixture.html", "tests/graded_fixture.html",
                  "tests/test_deadline.py", "probes/explore_dowork.py",
                  "probes/explore_progress.py",

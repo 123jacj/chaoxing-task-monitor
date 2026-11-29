@@ -67,7 +67,10 @@ JS_NODES = """(() => {
 
 JS_EXTRACT = """(() => {
   const nodes = __NODES__;
-  const pick = el => (el ? (el.innerText || el.textContent || '') : '').replace(/\\s+/g, ' ').trim();
+  const FM = window.__CX_FONT_MAP__ || {};
+  // 题面若被 font-cxsecret 混淆，用 font_decode.py 注入的映射表还原
+  const dec = s => (s ? Array.from(s).map(c => FM[c] || c).join('') : s);
+  const pick = el => dec((el ? (el.innerText || el.textContent || '') : '').replace(/\\s+/g, ' ').trim());
   const out = [];
   nodes.forEach((n, i) => {
     const head = n.querySelector('.mark_name, .Zy_TItle, .timu, h3, .stem, .question-title') || n;
@@ -319,7 +322,28 @@ def _write_json(path: Path, data) -> None:
 
 # ---------------------------------------------------------------- 页面操作
 
+def _ensure_font_map(page) -> None:
+    """测验页题面被 font-cxsecret 混淆时解密一次，注入 window.__CX_FONT_MAP__ 供抓题使用。"""
+    try:
+        n = page.evaluate("() => document.querySelectorAll('.font-cxsecret').length")
+    except Exception:  # noqa: BLE001
+        return
+    if not n:
+        return
+    try:
+        import font_decode
+        mapping, info = font_decode.decode_from_page(page)
+        if mapping:
+            _log(f"    [解密] 题面混淆 {n} 处 -> 还原 {len(mapping)} 字"
+                 f"（基准 {info.get('base')}，置信 {info.get('mean_score')}）")
+        else:
+            _log(f"    [解密] 未取到映射：{info.get('error') or info.get('note')}")
+    except Exception as exc:  # noqa: BLE001
+        _log(f"    [解密] 失败，按原文继续：{str(exc)[:70]}")
+
+
 def _extract(page) -> list[dict]:
+    _ensure_font_map(page)
     return page.evaluate(JS_EXTRACT.replace("__NODES__", JS_NODES))
 
 
@@ -369,6 +393,7 @@ def _detect_frame(page):
         return page
     for frame in page.frames:
         try:
+            _ensure_font_map(frame)
             got = frame.evaluate(JS_EXTRACT.replace("__NODES__", JS_NODES))
             if got:
                 _log(f"    [frame] 题目位于子框架 {frame.url[:70]}")

@@ -75,6 +75,12 @@ if ($env:CX_NO_DEPS -ne '1') {
   Say "ensuring msedge channel ..."
   & $py -m playwright install msedge 2>&1 | Out-Null
   if ($LASTEXITCODE -ne 0) { Warn "msedge channel failed; run: $py -m playwright install msedge" }
+  # 章节测验题面解密依赖（缺失时测验会被跳过，其余功能不受影响）
+  $hasDec = (& $py -c "import fontTools, PIL, numpy; print('ok')" 2>$null)
+  if ($hasDec -ne 'ok') {
+    Say "installing fonttools/pillow/numpy (quiz decoding) ..."
+    & $py -m pip install --quiet --disable-pip-version-check fonttools pillow numpy 2>&1 | Out-Null
+  }
 } else {
   Warn "skip dependency install (CX_NO_DEPS=1)"
 }
