@@ -131,9 +131,25 @@ JS_CHECK = """(([idx, letters]) => {
   letters.forEach(L => {
     const U = String(L).toUpperCase();
     // 1) 有 input 的题型：直接按 value / 文本定位
-    let t = inputs.find(x => (x.value || '').toUpperCase() === U)
-         || inputs.find(x => textOf(x).indexOf(U) === 0)
-         || inputs.find(x => textOf(x).indexOf(U) >= 0);
+    let t = inputs.find(x => (x.value || '').toUpperCase() === U);
+      // 其次用 span[data]（超星新版真实提交值）；绝不按文本匹配 ——
+      // 文本自带的显示编号顺序会被打乱（data=A 的选项文本可能以 "B" 开头）
+      if (!t) {
+        const el0 = pickable.find(x => {
+          const span = x.querySelector('span[data]');
+          return !!span && (span.getAttribute('data') || '').toUpperCase() === U;
+        });
+        if (el0) {
+          try { el0.click(); } catch (e) {}
+          const inp1 = el0.querySelector('input[type=radio], input[type=checkbox]');
+          if (inp1) {
+            inp1.checked = true;
+            inp1.dispatchEvent(new Event('change', {bubbles: true}));
+          }
+          ok++;
+          return;
+        }
+      }
     if (t) {
       const li = t.closest('li') || t.parentElement;
       if (li) { try { li.click(); } catch (e) {} }
@@ -166,11 +182,16 @@ JS_VERIFY = """(() => {
   return nodes.map((n, i) => {
     const qid = (n.id || '').replace('question', '') || n.getAttribute('data') || '';
     const hidden = n.querySelector('input[type=hidden][name^=answer]:not([name^=answertype])');
-    const checked = n.querySelectorAll('div.answerBg[aria-checked=true]').length;
+    // 只认 UI 真实选中态：hidden 字段是草稿，写了也不代表页面上选过
+    const uiChecked = n.querySelectorAll(
+      'div.answerBg[aria-checked=true], .answerBg.cur, .answerBg.check_answer, '
+      + 'li[role=option][aria-selected=true], li[aria-checked=true], .mark_letter .cur').length;
+    const inputChecked = Array.from(n.querySelectorAll('input[type=radio], input[type=checkbox]'))
+      .filter(x => x.checked).length;
     const blanks = Array.from(n.querySelectorAll('input[type=text], textarea'))
       .filter(t => (t.value || '').trim()).length;
     return {index: i + 1, qid: qid, hidden: hidden ? (hidden.value || '') : '',
-            checked: checked, blanks: blanks};
+            checked: uiChecked + inputChecked, blanks: blanks};
   });
 })()"""
 
@@ -554,7 +575,8 @@ def process_work(context, task: dict, args, bank: dict, stats: dict) -> dict:
         unverified = []
         for v, dec in zip(verify, decisions):
             dec["page_state"] = v
-            answered = bool((v.get("hidden") or "").strip()) or v.get("checked", 0) > 0 or v.get("blanks", 0) > 0
+            answered = (v.get("checked", 0) > 0) if (dec.get("type") in ("单选题", "多选题", "判断题")) \
+                else (v.get("blanks", 0) > 0 or bool((v.get("hidden") or "").strip()))  # 选择题只认 UI 选中
             if dec["action"] == "fill" and not answered:
                 unverified.append(v.get("index"))
                 dec["action"] = "skip"

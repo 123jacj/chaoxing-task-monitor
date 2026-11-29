@@ -340,6 +340,9 @@ def build_prompt(question: dict) -> str:
         for i, o in enumerate(opts):
             letter = o.get("letter") or chr(65 + i)
             lines.append(f"  {letter}. {o.get('text', '')}")
+    # 章节测验的题面来自自定义字体还原，个别形近字可能错（如 拍->抽、历->厨）。
+    # 明确告知模型：按语义选最接近的选项，不要因为个别字不对就判为无法作答。
+    lines.append("注意：题干与选项可能有少量形近错字，请按语义理解选最符合的选项。")
     return "\n".join(lines)
 
 
